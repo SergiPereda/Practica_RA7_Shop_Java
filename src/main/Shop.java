@@ -128,10 +128,10 @@ public class Shop {
      * load initial inventory to shop
      */
     public void loadInventory() {
-        inventory.add(new Product(1, "Manzana", new Amount(10), new Amount(10.00), true, 10));
-        inventory.add(new Product(2, "Pera", new Amount(20), new Amount(20.00), true, 20));
-        inventory.add(new Product(3, "Hamburguesa", new Amount(30), new Amount(30.00), true, 30));
-        inventory.add(new Product(4, "Fresa", new Amount(5), new Amount(5.00), true, 20));
+        inventory.add(new Product( "Manzana", new Amount(10), new Amount(10.00), true, 10));
+        inventory.add(new Product( "Pera", new Amount(20), new Amount(20.00), true, 20));
+        inventory.add(new Product( "Hamburguesa", new Amount(30), new Amount(30.00), true, 30));
+        inventory.add(new Product( "Fresa", new Amount(5), new Amount(5.00), true, 20));
     }
 
     /**
@@ -154,6 +154,8 @@ public class Shop {
         String name = scanner.nextLine();
         System.out.print("Precio mayorista: ");
         double wholesalerPrice = scanner.nextDouble();
+        System.out.print("Precio publico: ");
+        double publicPrice = scanner.nextDouble();
         System.out.print("Stock: ");
         int stock = scanner.nextInt();
         scanner.nextLine();
@@ -168,8 +170,8 @@ public class Shop {
         Product product = findProduct(name);
         //Si el producto no existe...
         if (product == null) {
-            //Se añade el producto con sus datos e imprime mensaje.
-            inventory.add(new Product(product.getId(), name, product.getPublicPrice(), product.getWholesalerPrice(), true, stock));
+            //Se añade el producto con sus datos e imprime mensaje.S
+            inventory.add(new Product(name, new Amount(publicPrice), new Amount(wholesalerPrice), true, stock));
             System.out.println("Producto añadido.");
             //Y si ya existe...    
         } else {

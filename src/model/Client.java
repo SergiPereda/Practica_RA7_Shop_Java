@@ -50,15 +50,15 @@ public class Client extends Person implements Payable {
         this.balance = balance;
     }
 
-//    @Override
-//    public boolean pay(Amount amount) {
-//        if (totalAmount > 0) {
-//            return true;
-//        } else {
-//            return false;
-//        }
-//    }
-//    
+    
+    public boolean pay(Amount amount) {
+        if (amount.getValue() > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
     
     
     

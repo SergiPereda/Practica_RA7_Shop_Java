@@ -8,9 +8,10 @@ public class Product {
     private boolean available;
     private int stock;
     private static int totalProducts;
+    static private int cP = 1;
 
-    public Product(int id, String name, Amount publicPrice, Amount wholesalerPrice, boolean available, int stock) {
-        this.id = id;
+    public Product( String name, Amount publicPrice, Amount wholesalerPrice, boolean available, int stock) {
+        this.id = cP++;
         this.name = name;
         this.publicPrice = publicPrice;
         this.wholesalerPrice = wholesalerPrice;
